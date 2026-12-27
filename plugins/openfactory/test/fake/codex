@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+// Stands in for the Codex command in the tests: lists models, and answers each message in Codex's JSON lines. What it
+// was started with goes to a log. It uses no account.
+const fs = require("node:fs");
+const args = process.argv.slice(2);
+const say = (value) => fs.writeSync(1, `${JSON.stringify(value)}\n`);
+if (args[0] === "debug")
+	say({ models: [{ slug: "gpt-6.1-sol" }, { slug: "gpt-6-luna" }, { slug: "gpt-6.3-astra" }, { slug: "old", visibility: "hide" }] });
+else if (args[0] === "exec") {
+	const text = fs.readFileSync(0, "utf8");
+	const asked = text.split("\n").at(-1);
+	const keys = Object.keys(process.env).filter((name) => /API_KEY|AUTH_TOKEN/.test(name));
+	fs.appendFileSync(process.env.FAKE_LOG, `${JSON.stringify({ who: "codex", args, text, cwd: process.cwd(), keys })}\n`);
+	const resumed = args[args.indexOf("resume") + 1];
+	say({ type: "thread.started", thread_id: args.includes("resume") ? resumed : "11111111-1111-4111-8111-111111111111" });
+	if (asked.includes("break")) {
+		say({ type: "turn.failed", error: { message: "You've hit your usage limit: 429 rate limit" } });
+		process.exit(1);
+	}
+	say({ type: "item.started", item: { id: "a", type: "command_execution", command: "ls", status: "in_progress" } });
+	const end = () => {
+		say({ type: "item.completed", item: { id: "a", type: "command_execution", command: "ls", status: "completed" } });
+		say({ type: "item.completed", item: { id: "b", type: "agent_message", text: `Codex heard: ${asked}` } });
+		say({ type: "turn.completed", usage: { input_tokens: 10, output_tokens: 5 } });
+	};
+	setTimeout(end, asked.includes("slowly") ? 60_000 : asked.includes("shortly") ? 9_000 : 300);
+} else process.exit(0);

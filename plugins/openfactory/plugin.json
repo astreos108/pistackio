@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "pistackio.openfactory",
+	"version": "0.1.0",
+	"title": "OpenFactory picker",
+	"description": "Choose an OpenFactory preset or model in the message box, and your message goes to Codex, Claude or Antigravity through OpenFactory, on your own sign-ins."
+}

@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// Stands in for Google's Antigravity command in the tests, in the form its headless mode page describes. A message with
+// "push" is refused one command: that mode can't ask. It uses no account.
+const fs = require("node:fs");
+const args = process.argv.slice(2);
+const say = (value) => fs.writeSync(1, `${JSON.stringify(value)}\n`);
+if (args[0] === "models") fs.writeSync(1, "gemini-4-neon\ngemini-helium\ngemini-pro-orchestrator\nclaude-sonnet-5.5\n");
+else if (args.includes("--input-format")) {
+	const text = JSON.parse(fs.readFileSync(0, "utf8")).message.content;
+	const keys = Object.keys(process.env).filter((name) => /API_KEY|AUTH_TOKEN/.test(name));
+	fs.appendFileSync(process.env.FAKE_LOG, `${JSON.stringify({ who: "agy", args, text, cwd: process.cwd(), keys })}\n`);
+	const conversation_id = "9ec58bfd-4d67-4f5e-83a5-9d907e9c6b1f";
+	const step = (step_update) => say({ event: "step_update", conversation_id, step_update });
+	say({ event: "init", conversation_id, init: { cwd: process.cwd(), tools: [], permission_mode: "accept-edits" } });
+	if (text.includes("push")) {
+		const tool_info = { name: "run_command", parameters: { CommandLine: "git push" }, error: "permission denied" };
+		step({ step_index: 1, state: "DONE", step_type: "tool", tool_name: "run_command", tool_info });
+	}
+	const response = `Antigravity heard: ${text.split("\n").at(-1)}`;
+	step({ step_index: 2, state: "ACTIVE", step_type: "agent_response", text_delta: response.slice(0, 15) });
+	setTimeout(() => {
+		step({ step_index: 2, state: "DONE", step_type: "agent_response", text_delta: response.slice(15) });
+		say({ event: "result", conversation_id, result: { conversation_id, status: "SUCCESS", response } });
+	}, 1000);
+} else process.exit(0);

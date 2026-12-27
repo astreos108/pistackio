@@ -1,0 +1,28 @@
+{
+	"name": "pistackio-openfactory",
+	"version": "0.1.0",
+	"description": "Choose an OpenFactory preset or model in the message box, and your message goes to Codex, Claude or Antigravity through OpenFactory, on your own sign-ins.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/astreos108/pistackio.git",
+		"directory": "plugins/openfactory"
+	},
+	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"devDependencies": {
+		"@agentlylabs/openfactory": "1.17.0",
+		"@earendil-works/pi-roam": "1.12.0"
+	}
+}

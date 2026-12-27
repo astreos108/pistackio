@@ -1,0 +1,24 @@
+{
+	"name": "pistackio-tabs",
+	"version": "0.1.0",
+	"description": "Tabs for Pi Roam, and stacked tabs that slide over each other, so several chats and projects stay in sight.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/astreos108/pistackio.git",
+		"directory": "plugins/tabs"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.12.0"
+	}
+}

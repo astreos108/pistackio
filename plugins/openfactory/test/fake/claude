@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// Stands in for the Claude Code command in the tests: answers each message in its JSON lines, the words in pieces. A
+// message with "push" is refused one command, as Claude Code refuses what it may not run.
+const fs = require("node:fs");
+const args = process.argv.slice(2);
+const say = (value) => fs.writeSync(1, `${JSON.stringify(value)}\n`);
+if (args[0] === "-p" && args[1] !== "/usage") {
+	const text = fs.readFileSync(0, "utf8");
+	const keys = Object.keys(process.env).filter((name) => /API_KEY|AUTH_TOKEN/.test(name));
+	fs.appendFileSync(process.env.FAKE_LOG, `${JSON.stringify({ who: "claude", args, text, cwd: process.cwd(), keys })}\n`);
+	const answer = `Claude heard: ${text.trim().split("\n").at(-1)}`;
+	const session_id = args[Math.max(args.indexOf("--session-id"), args.indexOf("--resume")) + 1];
+	const pieces = answer.match(/.{1,8}/gs);
+	const next = () => {
+		const piece = pieces.shift();
+		if (piece !== undefined) {
+			say({ type: "stream_event", session_id, event: { delta: { type: "text_delta", text: piece } } });
+			return setTimeout(next, 250);
+		}
+		say({ type: "assistant", session_id, message: { content: [{ type: "text", text: answer }] } });
+		const denied = text.includes("push") ? [{ tool_name: "Bash", tool_input: { command: "git push" } }] : [];
+		say({ type: "result", session_id, result: answer, is_error: false, permission_denials: denied });
+	};
+	next();
+} else say({ loggedIn: true });
