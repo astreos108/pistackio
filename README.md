@@ -5,6 +5,8 @@ them, or take what you need.
 
 ![Four chats as stacked tabs, each sliding over the one before](docs/demo.gif)
 
+**New to Pi Roam?** The free [Starter Kit](docs/starter-kit.md) takes you from nothing to stacked chats, one step at a time.
+
 ## Plugins
 
 | Plugin | What it does |
@@ -18,7 +20,7 @@ them, or take what you need.
     pi-roam plugin install git:github.com/astreos108/pistackio
 
 Or open Pi Roam's Plugins page, choose **Add plugin** and paste `https://github.com/astreos108/pistackio`. New plugins
-arrive when you update. You can turn off any you don't want:
+arrive when you update. This turns on all three, the OpenFactory picker included. Turn off any you don't want:
 
     pi-roam plugin off pistackio.tabs
     pi-roam plugin off pistackio.sidebar
@@ -34,7 +36,7 @@ Each folder in `plugins` works without the others. Download the repository and i
 Pi Roam runs the plugin from that folder, so keep it where it is.
 
 The plugins need Pi Roam 1.12 or newer. They change no Pi Roam files, so turning one off or removing it brings back what
-was there before.
+was there before. The OpenFactory picker leaves an unused "OpenFactory" row in Settings.
 
 ## Work on it
 
