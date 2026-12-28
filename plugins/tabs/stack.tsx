@@ -48,13 +48,20 @@ export function StackHold() {
 	return createPortal(<Columns active={active} hidden={!shows} room={room} tabs={tabs} />, main);
 }
 
-/** `element`'s left edge and width, following it. */
+/**
+ * `element`'s content box (inside any padding a look gives the main area): its left edge and width, following it.
+ */
 function useBox(element: HTMLElement | null): { readonly left: number; readonly width: number } {
 	const [box, setBox] = useState({ left: 0, width: 0 });
 	useLayoutEffect(() => {
 		if (element === null) return;
 		const measure = () => {
-			const { left, width } = element.getBoundingClientRect();
+			const rect = element.getBoundingClientRect();
+			const style = getComputedStyle(element);
+			const start = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.borderLeftWidth);
+			const end = Number.parseFloat(style.paddingRight) + Number.parseFloat(style.borderRightWidth);
+			const left = rect.left + start;
+			const width = Math.max(0, rect.width - start - end);
 			setBox((before) => (before.left === left && before.width === width ? before : { left, width }));
 		};
 		const observer = new ResizeObserver(measure);
