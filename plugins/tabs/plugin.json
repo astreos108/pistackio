@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pistackio.tabs",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"title": "Stacked tabs",
 	"description": "Tabs for Pi Roam, and stacked tabs that slide over each other, so several chats and projects stay in sight."
 }

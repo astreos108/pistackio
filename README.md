@@ -12,7 +12,7 @@ them, or take what you need.
 | Plugin | What it does |
 | --- | --- |
 | [Stacked tabs](plugins/tabs) | Gives every chat and project a tab, and stands the tabs side by side so they slide over each other |
-| [Sidebar and limits](plugins/sidebar) | Pins projects and chats, shows what your Claude, ChatGPT and Antigravity plans have left, and gives Pi Roam a calmer look |
+| [Sidebar and limits](plugins/sidebar) | Pins projects and chats, shows what your Claude, ChatGPT and Antigravity plans have left, and gives Pi Roam a new look: a dark frame with your chats on soft, rounded panels |
 | [OpenFactory picker](plugins/openfactory) | Sends your message to Codex, Claude or Antigravity through OpenFactory, on your own sign-ins. Read its page before you turn it on. |
 
 ## Install all

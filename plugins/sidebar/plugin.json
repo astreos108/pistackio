@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pistackio.sidebar",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"title": "Sidebar and limits",
 	"description": "A sidebar for Pi Roam with pinned projects and chats, a box that shows what your Claude, Codex and Antigravity plans have left, and a calm look to match.",
 	"requires": ["pi.coding"]

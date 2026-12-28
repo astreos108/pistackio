@@ -1,6 +1,6 @@
 {
 	"name": "pistackio-tabs",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Tabs for Pi Roam, and stacked tabs that slide over each other, so several chats and projects stay in sight.",
 	"keywords": [
 		"pi-roam-plugin"
